@@ -1,69 +1,100 @@
 # CodeSoft Cybersecurity Projects
 
-A collection of five independent cybersecurity projects covering network monitoring, packet inspection, phishing awareness, secure coding, and encrypted file sharing.
+A portfolio collection of five independent cybersecurity projects. Each project explores a different part of defensive security: network intrusion monitoring, packet analysis, phishing education, secure-code review, and encrypted file sharing.
 
-The projects are organized separately so each can be explored, run, and tested on its own.
+> **Scope:** These are learning and demonstration projects, not production-ready security products. Read each project’s limitations and safety notes before running it.
 
-## Projects
+## Projects at a glance
 
-| # | Project | Overview | Main technologies |
+| # | Project | What it demonstrates | Main technologies |
 |---|---|---|---|
-| 1 | [NetShield AI](netshield-ai/README.md) | Network intrusion detection, Suricata EVE monitoring, alert classification, and a security dashboard. | Suricata, Python, FastAPI, SQLite, React, Vite |
-| 2 | [Network Packet Analyzer](packet_analyzer/README.md) | Live/demo/offline packet capture, protocol dissection, filtering, and report export. | Python, Scapy, raw sockets |
-| 3 | [Phishing Awareness Program](phishing_awareness/README.md) | Interactive training modules, phishing email inspection, security checklist, case studies, and quiz. | HTML, CSS, JavaScript |
-| 4 | [Secure Code Assessment](secure_code_assessment/README.md) | Demonstrates common application vulnerabilities, AST-based scanning, remediation examples, and regression tests. | Python, AST, SQLite, pytest |
-| 5 | [VaultShare](vaultshare/README.md) | Encrypted file sharing with authentication, access controls, expiring links, and audit logs. | FastAPI, SQLAlchemy, SQLite, AES-GCM, Argon2id, React |
+| 1 | [NetShield AI](netshield-ai/README.md) | Suricata EVE log monitoring, heuristic threat scoring, alert management, safe response simulation, and a dashboard. | Python, FastAPI, SQLAlchemy, SQLite, Suricata, React, Vite, Recharts |
+| 2 | [Network Packet Analyzer](packet_analyzer/README.md) | Demo/live capture, PCAP inspection, protocol parsing, filtering, and JSON/CSV reporting. | Python, Scapy, raw sockets |
+| 3 | [Phishing Awareness Program](phishing_awareness/README.md) | Interactive awareness lessons, email/URL red-flag inspection, checklist, case scenarios, and quiz. | HTML, CSS, JavaScript |
+| 4 | [Secure Code Assessment](secure_code_assessment/README.md) | Intentionally vulnerable examples, AST-based checks, safer replacements, and regression tests. | Python, AST, SQLite, pytest |
+| 5 | [VaultShare](vaultshare/README.md) | Authenticated file storage, AES-GCM encryption, access-controlled sharing, expiring links, and audit events. | Python, FastAPI, SQLAlchemy, SQLite, AES-GCM, Argon2id, JWT, React |
 
 ## Repository layout
 
 ```text
 codesoft/
-├── netshield-ai/              # Project 1: NIDS and monitoring dashboard
-├── packet_analyzer/           # Project 2: packet parsing package
-├── main.py                    # Packet Analyzer CLI entry point
-├── tests/                     # Packet Analyzer tests
-├── phishing_awareness/        # Project 3: browser-based training
-├── secure_code_assessment/    # Project 4: secure coding assessment
-├── vaultshare/                # Project 5: encrypted file sharing
-├── run_tests.py               # Runs test suites in isolated processes
+├── netshield-ai/                 # Project 1: IDS monitor and dashboard
+├── packet_analyzer/              # Project 2: reusable packet analysis package
+├── main.py                       # Packet Analyzer CLI entry point
+├── tests/                        # Packet Analyzer tests
+├── phishing_awareness/           # Project 3: browser-based training
+├── secure_code_assessment/       # Project 4: secure coding lab
+├── vaultshare/                   # Project 5: encrypted file-sharing app
+├── requirements-dev.txt          # Shared test/development tools
+├── run_tests.py                  # Runs test suites in separate processes
 └── README.md
 ```
 
 ## Prerequisites
 
-Install only the tools needed for the project you plan to run:
+- Python **3.10 or newer**.
+- Node.js **18 or newer** and npm for the NetShield AI and VaultShare frontends.
+- Suricata for live IDS event generation (optional; both projects can be demonstrated with controlled sample events).
+- Npcap on Windows for Scapy live capture; elevated privileges are required for live packet capture on supported operating systems.
 
-- **Python 3.10 or newer** for the Python projects.
-- **Node.js and npm** for the NetShield AI and VaultShare frontends.
-- **Scapy** for Packet Analyzer.
-- **Suricata** is optional for NetShield live IDS capture; its demo event generator can be used without live capture.
-- **pytest** to run automated tests.
+## Setup Python dependencies
 
-Each project's README contains its own installation, configuration, and run instructions.
+Run these commands from the repository root. Use a virtual environment so project dependencies do not affect other Python projects.
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m pip install -r packet_analyzer/requirements.txt
+python -m pip install -r netshield-ai/backend/requirements.txt
+python -m pip install -r vaultshare/backend/requirements.txt
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m pip install -r packet_analyzer/requirements.txt
+python -m pip install -r netshield-ai/backend/requirements.txt
+python -m pip install -r vaultshare/backend/requirements.txt
+```
+
+Each project README contains the remaining project-specific setup and run commands. The Phishing Awareness Program is a static web page and does not need Python or Node dependencies.
 
 ## Run the automated tests
 
-The repository contains multiple independent Python backends that both use a package named `app`. Running all test files in a single pytest collection can cause Python to import the wrong `app` package. The helper below runs each suite in a separate process to avoid that collision.
-
-Install the relevant dependencies first, then run from the repository root:
+After installing the dependencies above, run this command from the repository root:
 
 ```bash
-python -m pip install pytest scapy
-python -m pip install -r netshield-ai/backend/requirements.txt
-python -m pip install -r vaultshare/backend/requirements.txt
 python run_tests.py
 ```
 
-You can also run an individual suite using the commands in its project README.
+The runner starts each test suite in a separate Python process. This is intentional: NetShield AI and VaultShare both contain a package named `app`, so combining every test file in one pytest collection can cause Python to import the wrong package.
 
-## Security and usage notes
+To run one suite directly:
 
-- These projects are educational and portfolio projects. Review and harden them before any production deployment.
-- `secure_code_assessment/vulnerable_app.py` is intentionally insecure and exists only as a local assessment target. Do not expose it to a network or use it with real credentials or untrusted data.
-- NetShield AI starts in simulation mode. Its response workflow records simulated or approved actions; it does not automatically change the host firewall.
-- VaultShare requires a stable, protected master key for persistent encrypted files. Read its security notes before uploading any data. Its first registered account is assigned the administrator role, so keep the service private during initial setup.
-- Use packet capture only on systems and networks you own or are explicitly authorized to monitor.
+```bash
+python -m pytest tests -v
+python -m pytest netshield-ai/backend/tests -v
+python -m pytest secure_code_assessment/tests -v
+python -m pytest vaultshare/backend/tests -v
+```
+
+## Safety, security, and limitations
+
+- **Use only on systems and networks you own or are explicitly authorized to test.** Live packet capture can expose private communications.
+- NetShield AI uses transparent heuristic scoring on Suricata events. The current classifier is not a trained machine-learning model. Its response module records simulations or approved pending actions; it does not change the host firewall.
+- Packet Analyzer identifies protocols from packet headers and selected payload patterns. It does not decrypt HTTPS/TLS traffic.
+- `secure_code_assessment/vulnerable_app.py` is intentionally insecure and exists only as a local training target. Never expose it to a network or use real credentials or untrusted data with it.
+- VaultShare is an educational prototype. Keep the service private during initial registration because the first account receives the administrator role. Configure and back up a stable master key before storing files; loss of that key makes encrypted files unrecoverable.
+- VaultShare does not provide built-in HTTPS termination, persistent multi-worker token revocation, a malware scanner, or forensic-grade secure erasure. Use a properly configured HTTPS reverse proxy and a production security review before any real deployment.
 
 ## Project documentation
 
-For setup instructions, feature details, testing, and known limitations, open the individual README linked in the project table above.
+Open the individual README linked in the table for architecture, exact startup commands, API details, test instructions, and known limitations.

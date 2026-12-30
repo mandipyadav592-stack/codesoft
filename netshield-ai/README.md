@@ -1,113 +1,96 @@
-# NetShield AI — Real-Time Network Intrusion Detection & Threat Monitoring System
+# NetShield AI — Network Intrusion Detection and Monitoring
 
-A modular Network Intrusion Detection System (NIDS) combining **Suricata IDS**, a **Python/FastAPI** incremental EVE JSON log processor and threat classification engine, **SQLite/SQLAlchemy** persistence, and a **React + Vite + Tailwind CSS + Recharts** security dashboard.
+NetShield AI is a defensive NIDS demonstration that reads Suricata EVE JSON events, scores activity with a transparent heuristic classifier, stores events in SQLite, and presents alerts in a React dashboard.
 
----
+> **Important:** Despite the name, the current classifier is rule-based; it does not load a trained AI/ML model. The responder simulates blocks and records approved pending actions. It does not modify the host firewall.
 
-## 1. Architecture
+## Features
 
-```text
-Network Traffic
-       │
-       ▼
-Suricata IDS Engine (suricata/suricata.yaml + suricata/rules/local.rules)
-       │
-       ▼
-EVE JSON Event Logs (logs/eve.json)
-       │
-       ▼
-Python Incremental Log Tailer (backend/app/eve_monitor.py)
-       │
-       ▼
-Threat Classification Engine (backend/app/classifier.py)
-       │
-       ▼
-FastAPI Backend + Safe Responder (backend/app/main.py, responder.py)
-       │
-       ▼
-SQLite Database (netshield.db)
-       │
-       ▼
-React Security Dashboard (frontend/src/App.jsx)
-```
+- Incremental EVE JSON monitoring with duplicate-event detection.
+- Heuristic scoring using IDS severity, event category, source frequency, ports, and DNS/HTTP indicators.
+- Event, alert, watchlist, and response-history persistence through SQLAlchemy and SQLite.
+- FastAPI endpoints for health, statistics, events, alerts, watchlist, acknowledgement, and demo injection.
+- React/Vite dashboard and custom Suricata local rules.
+- Simulation mode enabled by default.
 
----
+## Architecture
 
-## 2. Suricata Installation, Configuration & Validation
+Suricata → EVE JSON → Python log tailer → heuristic classifier → FastAPI/SQLite → React dashboard.
 
-### Linux (Ubuntu/Debian)
-```bash
-sudo apt-get update && sudo apt-get install -y suricata
-```
+## Requirements
 
-### Windows
-Install Suricata from the official Open Information Security Foundation (OISF) MSI installer along with Npcap.
+- Python 3.10+
+- Node.js 18+ and npm
+- Suricata for live events (optional when using demo data)
 
-### Validate Configuration & Custom Rules
-```bash
-suricata -T -c suricata/suricata.yaml -S suricata/rules/local.rules -v
-```
+The supplied Suricata configuration is Linux-oriented and uses AF_PACKET on eth0. Change the interface, log paths, and system rule/config paths for your machine before live capture.
 
-### Start Suricata (Authorized Interface)
-```bash
-sudo suricata -c suricata/suricata.yaml -S suricata/rules/local.rules -i eth0 -l ./logs
-```
+## Run the backend
 
-### Custom Rules (`suricata/rules/local.rules`)
-- `9000001`: ICMP Echo Request / Ping Sweep indicator
-- `9000002`: TCP SYN Port Scan indicator
-- `9000003`: Repeated SSH Connection Attempts
-- `9000004`: Suspicious HTTP Path Traversal (`../`)
-- `9000005`: Automated Web Scanner User-Agent (`sqlmap`)
-- `9000006`: Anomalous Long DNS Query Label (`>= 40` chars)
-- `9000007`: Controlled Test Indicator (`testmyids.com`)
-- `9000008`: Unusual Outbound Connection to Port `4444`
-- `9000009`: High-Frequency Repeated TCP Connections
+From the repository root:
 
----
+Windows PowerShell:
 
-## 3. Running the Backend (FastAPI)
+    Set-Location netshield-ai/backend
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -r requirements.txt
+    python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
-```powershell
-cd netshield-ai\backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
+Linux/macOS:
 
-### Key REST Endpoints
-- `GET /api/health` — Service health, simulation mode, and EVE log status
-- `GET /api/stats` — Aggregated counts, severity breakdown, event types, top source IPs
-- `GET /api/events` — Filterable network events (`event_type`, `severity`, `limit`)
-- `GET /api/alerts` — Generated IDS alerts (`severity`, `acknowledged`, `limit`)
-- `POST /api/alerts/{id}/acknowledge` — Mark an alert as acknowledged
-- `GET /api/watchlist` / `POST /api/watchlist` — Manage temporary IP watchlist
-- `GET /api/responses` — Audit history of all response actions
-- `POST /api/responses/simulate-block` — Safe IP block simulation (never alters host firewall in simulation mode and rejects loopback/protected IPs)
-- `POST /api/demo/inject` — Controlled test EVE event injection
+    cd netshield-ai/backend
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
----
+API docs: http://127.0.0.1:8000/docs. Health: http://127.0.0.1:8000/api/health.
 
-## 4. Running the Frontend Dashboard (React + Vite)
+## Run the frontend
 
-```powershell
-cd netshield-ai\frontend
-npm install
-npm run dev
-```
+In a second terminal from the repository root:
 
-Open `http://localhost:5173`. Click **Inject Test Traffic** in the header (or run `python suricata/scripts/generate_sample_eve.py`) to test the end-to-end pipeline without live malicious traffic.
+    cd netshield-ai/frontend
+    npm install
+    npm run dev
 
----
+Open http://localhost:5173. Vite proxies /api to the backend on port 8000.
 
-## 5. Running Tests
+## Demo and Suricata
 
-### Backend Tests
-```powershell
-pytest netshield-ai/backend/tests/test_netshield.py -v
-```
+Start both services and choose **Inject Test Traffic** in the dashboard. For file-based sample events, run from the repository root:
 
-### Frontend Production Build
-```powershell
-cd netshield-ai\frontend
-npm run build
-```
+    python netshield-ai/suricata/scripts/generate_sample_eve.py
+
+For live monitoring, validate the configuration first, then run Suricata only on an interface you are authorized to monitor:
+
+    suricata -T -c netshield-ai/suricata/suricata.yaml
+
+Adapt the config and command for your OS/interface before starting capture. The local rules are triage indicators, not proof of compromise.
+
+## API overview
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | Service status and EVE log state |
+| GET | /api/stats | Counts and severity/event breakdowns |
+| GET | /api/events | Recent, filterable events |
+| GET | /api/alerts | Filterable alerts |
+| POST | /api/alerts/{id}/acknowledge | Acknowledge an alert |
+| GET/POST | /api/watchlist | Read or add watchlist IPs |
+| GET | /api/responses | Response audit history |
+| POST | /api/responses/simulate-block | Simulate/record a block request |
+| POST | /api/demo/inject | Inject controlled demo events |
+
+## Tests
+
+From the repository root: python -m pytest netshield-ai/backend/tests -v
+
+## Limitations and safe use
+
+- There is no API authentication. Keep the API on localhost or behind a secured gateway; never expose it directly to the public internet.
+- Scores are heuristics and require analyst review.
+- Approved block requests are stored as pending actions; no firewall rule is executed.
+- Suricata config and interface settings need environment-specific validation.
+- Capture only traffic on networks you own or are authorized to monitor.
