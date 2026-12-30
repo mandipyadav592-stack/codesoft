@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+storage/encrypted/*
+!storage/encrypted/.gitkeep

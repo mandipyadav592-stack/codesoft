@@ -1,0 +1,24 @@
+# Secrets and environment
+.env
+*.key
+*.pem
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Encrypted user uploads
+storage/encrypted/*
+!storage/encrypted/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/

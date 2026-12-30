@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Program — Interactive Security Training</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Training Modules">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <h1>PhishGuard</h1>
+          <p class="brand-sub">Phishing Awareness Program</p>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Course Progress</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-section="overview">
+          <span class="nav-num">01</span>
+          <span class="nav-label">What is Phishing?</span>
+        </button>
+        <button class="nav-item" data-section="spot-threats">
+          <span class="nav-num">02</span>
+          <span class="nav-label">Spotting Emails &amp; Fake Sites</span>
+        </button>
+        <button class="nav-item" data-section="social-eng">
+          <span class="nav-num">03</span>
+          <span class="nav-label">Social Engineering Tactics</span>
+        </button>
+        <button class="nav-item" data-section="defense">
+          <span class="nav-num">04</span>
+          <span class="nav-label">Practical Security Tips</span>
+        </button>
+        <button class="nav-item" data-section="case-studies">
+          <span class="nav-num">05</span>
+          <span class="nav-label">Real-Life Case Studies</span>
+        </button>
+        <button class="nav-item" data-section="quiz">
+          <span class="nav-num">06</span>
+          <span class="nav-label">Knowledge Check Quiz</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>CodeSoft Cybersecurity — Task 2</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title" id="topbar-title">Module 1: What is Phishing?</div>
+        <div class="topbar-actions">
+          <span class="badge" id="quiz-score-badge">Quiz: Not Taken</span>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- MODULE 1: OVERVIEW -->
+        <section class="module-section active" id="section-overview">
+          <div class="hero-card">
+            <span class="pill">Module 01 • Foundation</span>
+            <h2>Understanding Phishing Attacks</h2>
+            <p class="lead">
+              Phishing is a cyberattack where criminals impersonate trusted organizations or individuals
+              via email, SMS (smishing), voice calls (vishing), or fake websites to steal credentials,
+              financial data, or install malware.
+            </p>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-value">~90%</div>
+                <div class="stat-desc">of data breaches involve human error or phishing</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">&lt; 60 sec</div>
+                <div class="stat-desc">median time for a user to click a malicious link</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">MFA + Vigilance</div>
+                <div class="stat-desc">blocks over 99% of bulk credential-stuffing attacks</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-heading">Common Types of Phishing</h3>
+          <div class="card-grid">
+            <article class="info-card">
+              <h4>📧 Deceptive (Bulk) Phishing</h4>
+              <p>Mass emails pretending to be banks, cloud providers, or delivery services asking you to "verify your account" immediately.</p>
+            </article>
+            <article class="info-card">
+              <h4>🎯 Spear Phishing</h4>
+              <p>Targeted attacks customized using your name, job title, or recent projects gathered from LinkedIn or public records.</p>
+            </article>
+            <article class="info-card">
+              <h4>🐋 Whaling / BEC</h4>
+              <p>Business Email Compromise targeting executives or finance teams to authorize urgent wire transfers or gift card purchases.</p>
+            </article>
+            <article class="info-card">
+              <h4>📱 Smishing &amp; Vishing</h4>
+              <p>Fake SMS delivery alerts or urgent phone calls from "IT support" or "tax authorities" demanding one-time passcodes.</p>
+            </article>
+            <article class="info-card">
+              <h4>🧬 Clone Phishing</h4>
+              <p>Copying a legitimate email you previously received, replacing an attachment or link with a malicious payload.</p>
+            </article>
+            <article class="info-card">
+              <h4>📷 Quishing (QR Phishing)</h4>
+              <p>Malicious QR codes in emails, PDFs, or physical posters that bypass email link scanners and open fake login portals.</p>
+            </article>
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-primary next-btn" data-next="spot-threats">Next: Spotting Emails &amp; Fake Sites →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 2: SPOTTING SUSPICIOUS EMAILS, FAKE LOGIN PAGES & FRAUDULENT WEBSITES -->
+        <section class="module-section" id="section-spot-threats">
+          <div class="section-intro">
+            <span class="pill">Module 02 • Detection Lab</span>
+            <h2>Identifying Suspicious Emails, Fake Logins &amp; Fraudulent Websites</h2>
+            <p>Learn to inspect sender headers, URLs, and login page red flags before clicking or entering credentials.</p>
+          </div>
+
+          <!-- Interactive Email Inspector -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <h3>🔍 Interactive Lab: Spot the Red Flags in This Email</h3>
+              <p>Click on any highlighted suspicious element below to inspect why it is dangerous.</p>
+            </div>
+            <div class="email-mockup">
+              <div class="email-meta">
+                <div><strong>From:</strong> IT Security Support &lt;<button class="clue-btn" data-clue="sender">support@micros0ft-verify-account.com</button>&gt;</div>
+                <div><strong>To:</strong> employee@company.com</div>
+                <div><strong>Subject:</strong> <button class="clue-btn" data-clue="urgency">URGENT: Password Expires in 2 Hours — Action Required!</button></div>
+              </div>
+              <div class="email-body">
+                <p><button class="clue-btn" data-clue="greeting">Dear Valued User,</button></p>
+                <p>
+                  Our security system detected unauthorized login attempts on your corporate mailbox.
+                  Your account will be <strong>permanently suspended</strong> unless you verify your identity immediately.
+                </p>
+                <p>
+                  <button class="clue-btn" data-clue="link">👉 Click Here to Verify Your Microsoft 365 Account</button>
+                  <span class="url-preview">(Hover URL: <code>https://login.microsoftonline.com.auth-check.ru/signin</code>)</span>
+                </p>
+                <p>
+                  Alternatively, open the attached <button class="clue-btn" data-clue="attachment">Security_Update_Form.html</button> to restore access.
+                </p>
+                <p>Thank you,<br />IT Helpdesk</p>
+              </div>
+            </div>
+            <div class="clue-feedback" id="clue-feedback" aria-live="polite">
+              <strong>Inspector Output:</strong> Click any highlighted item above to see the security analysis.
+            </div>
+          </div>
+
+          <h3 class="section-heading">Fake Login Pages &amp; Fraudulent Websites</h3>
+          <div class="card-grid two-col">
+            <div class="info-card">
+              <h4>1. URL &amp; Domain Deception</h4>
+              <ul class="clean-list">
+                <li><strong>Typosquatting:</strong> <code>paypa1.com</code>, <code>rnicrosoft.com</code> (r+n looks like m).</li>
+                <li><strong>Subdomain Trick:</strong> <code>login.bank.com.evil-site.net</code> — the real domain is always just before the first single <code>/</code> (<code>evil-site.net</code>).</li>
+                <li><strong>Homograph Attacks:</strong> Cyrillic characters like <code>а</code> replacing Latin <code>a</code>.</li>
+                <li><strong>HTTPS Myth:</strong> A padlock icon only means traffic is encrypted—phishers easily get free SSL certificates!</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h4>2. Fake Login Page Red Flags</h4>
+              <ul class="clean-list">
+                <li><strong>No Password Manager Autofill:</strong> Your browser/password manager won't autofill because the domain doesn't match your saved login.</li>
+                <li><strong>Broken Links &amp; Low-Res Logos:</strong> "Privacy Policy", "Help", or language links either do nothing or redirect to the real site.</li>
+                <li><strong>HTML Attachment Logins:</strong> Opening a <code>.html</code> attachment renders a local fake login page in your browser.</li>
+                <li><strong>Aggressive MFA Prompts:</strong> Asking for your password AND immediately demanding an OTP or push approval.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-secondary prev-btn" data-prev="overview">← Previous</button>
+            <button class="btn btn-primary next-btn" data-next="social-eng">Next: Social Engineering Tactics →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 3: SOCIAL ENGINEERING TECHNIQUES -->
+        <section class="module-section" id="section-social-eng">
+          <div class="section-intro">
+            <span class="pill">Module 03 • Psychology</span>
+            <h2>Common Social Engineering Techniques</h2>
+            <p>Attackers exploit human psychology rather than software bugs. Recognizing these triggers stops attacks before they start.</p>
+          </div>
+
+          <div class="card-grid">
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 01</div>
+              <h4>⏰ Urgency &amp; Fear</h4>
+              <p>Creating artificial deadlines ("Account suspended in 24h", "Legal action pending") to force panic decisions without verification.</p>
+            </article>
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 02</div>
+              <h4>👔 Authority &amp; Impersonation</h4>
+              <p>Posing as the CEO, HR director, IT admin, or government agency. People rarely question requests from perceived authority.</p>
+            </article>
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 03</div>
+              <h4>🎁 Greed &amp; Curiosity</h4>
+              <p>"You won a gift card", "Confidential salary leak", or "Unclaimed tax refund" lures victims into clicking or downloading malware.</p>
+            </article>
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 04</div>
+              <h4>🎭 Pretexting</h4>
+              <p>Fabricating a believable scenario—such as a vendor changing bank details or a new hire needing urgent help—to build trust.</p>
+            </article>
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 05</div>
+              <h4>🤝 Reciprocity &amp; Helpfulness</h4>
+              <p>Exploiting our desire to be polite or helpful ("I'm locked out before a client demo, can you send me the login?").</p>
+            </article>
+            <article class="tactic-card">
+              <div class="tactic-tag">Trigger 06</div>
+              <h4>🔔 MFA Fatigue (Push Bombing)</h4>
+              <p>Flooding your phone with repeated MFA approval notifications late at night hoping you tap "Approve" just to stop the alerts.</p>
+            </article>
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-secondary prev-btn" data-prev="spot-threats">← Previous</button>
+            <button class="btn btn-primary next-btn" data-next="defense">Next: Practical Security Tips →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 4: PRACTICAL SECURITY TIPS -->
+        <section class="module-section" id="section-defense">
+          <div class="section-intro">
+            <span class="pill">Module 04 • Defense Playbook</span>
+            <h2>Practical Security Tips to Avoid Phishing</h2>
+            <p>Follow these everyday habits to protect both personal accounts and organizational systems.</p>
+          </div>
+
+          <div class="checklist-card">
+            <h3>✅ Your Daily Anti-Phishing Checklist</h3>
+            <div class="checklist-grid">
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Verify Out-of-Band:</strong> If a colleague or bank sends an urgent financial/login request, call them on a known number—never reply to the email.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Navigate Manually:</strong> Never click login links in emails or SMS. Open a new tab and type the official URL or use your saved bookmark.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Use a Password Manager:</strong> Password managers only autofill on exact, legitimate domains—acting as an automatic phishing detector.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Enable Phishing-Resistant MFA:</strong> Prefer hardware security keys (FIDO2/WebAuthn) or Passkeys over SMS codes; never approve unexpected MFA pushes.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Inspect Attachments Carefully:</strong> Be suspicious of <code>.html</code>, <code>.zip</code>, <code>.iso</code>, or macro-enabled Office files (<code>.docm</code>, <code>.xlsm</code>).</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="defense-check" />
+                <span><strong>Report Immediately:</strong> If you clicked a suspicious link or entered credentials, report it to IT Security right away and change your password + revoke sessions.</span>
+              </label>
+            </div>
+            <p class="checklist-status" id="checklist-status">0 of 6 habits reviewed</p>
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-secondary prev-btn" data-prev="social-eng">← Previous</button>
+            <button class="btn btn-primary next-btn" data-next="case-studies">Next: Real-Life Case Studies →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 5: CASE STUDIES -->
+        <section class="module-section" id="section-case-studies">
+          <div class="section-intro">
+            <span class="pill">Module 05 • Real-World Incidents</span>
+            <h2>Case Studies &amp; Real-Life Examples</h2>
+            <p>Explore how real phishing campaigns unfolded and the lessons organizations learned from them.</p>
+          </div>
+
+          <div class="case-tabs" role="tablist">
+            <button class="case-tab active" data-case="case1" role="tab">Case 1: Spear Phishing &amp; BEC</button>
+            <button class="case-tab" data-case="case2" role="tab">Case 2: MFA Fatigue Attack</button>
+            <button class="case-tab" data-case="case3" role="tab">Case 3: Fake Login Portal</button>
+          </div>
+
+          <div class="case-panel active" id="case1">
+            <div class="case-header">
+              <h3>Tech &amp; Finance BEC (Business Email Compromise)</h3>
+              <span class="impact-badge">Impact: $100M+ in Global BEC Losses</span>
+            </div>
+            <p><strong>What Happened:</strong> Attackers registered lookalike vendor domains (e.g., changing one letter in a supplier's domain) and sent realistic invoices to finance departments at major tech firms, requesting a "routine" bank account update for upcoming payments.</p>
+            <p><strong>Technique Used:</strong> Pretexting, Authority impersonation, and Typosquatting.</p>
+            <div class="lesson-box">
+              <strong>Key Lesson:</strong> Always enforce a dual-authorization and out-of-band phone verification policy before changing vendor banking details or wiring funds.
+            </div>
+          </div>
+
+          <div class="case-panel" id="case2">
+            <div class="case-header">
+              <h3>2022 Enterprise MFA Fatigue (Push Bombing)</h3>
+              <span class="impact-badge">Impact: Full Internal Network Compromise</span>
+            </div>
+            <p><strong>What Happened:</strong> An attacker bought an employee's leaked corporate password on the dark web, then repeatedly triggered MFA push notifications for over an hour. Eventually, the attacker messaged the employee on WhatsApp posing as "Corporate IT" saying the alerts would stop once they tapped "Accept".</p>
+            <p><strong>Technique Used:</strong> MFA Fatigue + Social Engineering pretexting via messaging app.</p>
+            <div class="lesson-box">
+              <strong>Key Lesson:</strong> Switch from simple "Approve/Deny" push notifications to number-matching MFA or FIDO2 security keys, and train staff to report repeated MFA prompts immediately.
+            </div>
+          </div>
+
+          <div class="case-panel" id="case3">
+            <div class="case-header">
+              <h3>2016 Credential Phishing via "Google Password Alert"</h3>
+              <span class="impact-badge">Impact: High-Profile Email Account Takeover</span>
+            </div>
+            <p><strong>What Happened:</strong> A spear-phishing email disguised as a legitimate Google security alert warned that someone had the recipient's password and provided a "Change Password" link using a Bitly shortener pointing to a fake login page.</p>
+            <p><strong>Technique Used:</strong> Fear/Urgency + URL Shortener obfuscation + Fake login clone.</p>
+            <div class="lesson-box">
+              <strong>Key Lesson:</strong> Never click security alert links inside an email. Always visit <code>myaccount.google.com</code> (or the official portal) directly in your browser.
+            </div>
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-secondary prev-btn" data-prev="defense">← Previous</button>
+            <button class="btn btn-primary next-btn" data-next="quiz">Next: Knowledge Check Quiz →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 6: QUIZ -->
+        <section class="module-section" id="section-quiz">
+          <div class="section-intro">
+            <span class="pill">Module 06 • Assessment</span>
+            <h2>Phishing Awareness Knowledge Check</h2>
+            <p>Test your ability to spot phishing emails, fake URLs, and social engineering tactics.</p>
+          </div>
+
+          <div id="quiz-container" class="quiz-card">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <div class="module-footer">
+            <button class="btn btn-secondary prev-btn" data-prev="case-studies">← Previous</button>
+            <button class="btn btn-secondary" id="retake-quiz-btn" style="display:none;">↻ Retake Quiz</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
