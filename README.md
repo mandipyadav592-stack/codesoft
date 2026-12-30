@@ -1,77 +1,69 @@
-# Network Packet Analyzer
+# CodeSoft Cybersecurity Projects
 
-A modular Python application to capture, dissect, and inspect network packets in a clear, organized format using **Scapy** and Python's built-in **Socket** library.
+A collection of five independent cybersecurity projects covering network monitoring, packet inspection, phishing awareness, secure coding, and encrypted file sharing.
 
-## Features
+The projects are organized separately so each can be explored, run, and tested on its own.
 
-- **Dual Live Capture Backends**:
-  - **Scapy (`--backend scapy`)**: Full Layer 2/3/4/7 dissection (`Ether`, `ARP`, `IP`, `IPv6`, `TCP`, `UDP`, `DNS`, `ICMP`, `HTTP`, `HTTPS`) with BPF filter support (`--filter`).
-  - **Raw Python Socket (`--backend socket`)**: Built-in `AF_INET` / `SOCK_RAW` IPv4 capture with `struct`-based header parsing.
-- **Offline `.pcap` / `.pcapng` Analysis (`--read`)**: Load and inspect saved packet captures.
-- **Built-in Demo Mode (`--demo`)**: Generate and inspect realistic sample traffic (ARP, DNS, TCP 3-way handshake, HTTP GET/200, ICMP echo) without needing root privileges or Npcap.
-- **Organized Output & Reporting**:
-  - Aligned packet summary table (`#`, `Time`, `Protocol`, `Source`, `Destination`, `Bytes`, `Info`)
-  - Detailed per-packet header inspection (`--verbose`)
-  - Side-by-side Hex + ASCII payload dump (`--payload`)
-  - Capture summary with protocol breakdown, top IPs, and top ports
-  - Export to `.pcap` (`--save-pcap`), JSON (`--export-json`), and CSV (`--export-csv`)
+## Projects
 
-## Project Structure
+| # | Project | Overview | Main technologies |
+|---|---|---|---|
+| 1 | [NetShield AI](netshield-ai/README.md) | Network intrusion detection, Suricata EVE monitoring, alert classification, and a security dashboard. | Suricata, Python, FastAPI, SQLite, React, Vite |
+| 2 | [Network Packet Analyzer](packet_analyzer/README.md) | Live/demo/offline packet capture, protocol dissection, filtering, and report export. | Python, Scapy, raw sockets |
+| 3 | [Phishing Awareness Program](phishing_awareness/README.md) | Interactive training modules, phishing email inspection, security checklist, case studies, and quiz. | HTML, CSS, JavaScript |
+| 4 | [Secure Code Assessment](secure_code_assessment/README.md) | Demonstrates common application vulnerabilities, AST-based scanning, remediation examples, and regression tests. | Python, AST, SQLite, pytest |
+| 5 | [VaultShare](vaultshare/README.md) | Encrypted file sharing with authentication, access controls, expiring links, and audit logs. | FastAPI, SQLAlchemy, SQLite, AES-GCM, Argon2id, React |
+
+## Repository layout
 
 ```text
 codesoft/
-├── main.py
-├── README.md
-├── packet_analyzer/
-│   ├── __init__.py
-│   ├── models.py       # PacketRecord & CaptureSummary dataclasses
-│   ├── parser.py       # Scapy & raw-socket IPv4/TCP/UDP/ICMP/DNS/ARP/HTTP dissection
-│   ├── capture.py      # Scapy sniff, raw socket, PCAP read/write, and demo traffic
-│   ├── formatter.py    # Table, detailed view, hex/ASCII dump, summary, JSON/CSV export
-│   └── cli.py          # Command-line interface
-└── tests/
-    ├── test_parser.py
-    └── test_formatter_and_cli.py
+├── netshield-ai/              # Project 1: NIDS and monitoring dashboard
+├── packet_analyzer/           # Project 2: packet parsing package
+├── main.py                    # Packet Analyzer CLI entry point
+├── tests/                     # Packet Analyzer tests
+├── phishing_awareness/        # Project 3: browser-based training
+├── secure_code_assessment/    # Project 4: secure coding assessment
+├── vaultshare/                # Project 5: encrypted file sharing
+├── run_tests.py               # Runs test suites in isolated processes
+└── README.md
 ```
 
-## Requirements
+## Prerequisites
 
-- Python 3.10+
-- `scapy` (`pip install scapy`)
-- For **live packet capture**:
-  - **Windows**: Run your terminal as **Administrator**. For `--backend scapy`, [Npcap](https://npcap.com/) is required; otherwise use `--backend socket` (IPv4) or `--demo` / `--read`.
-  - **Linux / macOS**: Run with `sudo` (or grant `CAP_NET_RAW` / `CAP_NET_ADMIN`).
+Install only the tools needed for the project you plan to run:
 
-## Usage
+- **Python 3.10 or newer** for the Python projects.
+- **Node.js and npm** for the NetShield AI and VaultShare frontends.
+- **Scapy** for Packet Analyzer.
+- **Suricata** is optional for NetShield live IDS capture; its demo event generator can be used without live capture.
+- **pytest** to run automated tests.
 
-### 1. Run Built-in Demo (No Admin / Npcap Required)
-```bash
-python main.py --demo
-```
+Each project's README contains its own installation, configuration, and run instructions.
 
-### 2. Detailed Inspection with Payload Hex/ASCII Dump
-```bash
-python main.py --demo --verbose --payload
-```
+## Run the automated tests
 
-### 3. Live Packet Capture (Scapy Backend)
-```bash
-python main.py --list-interfaces
-python main.py --count 25 --timeout 15 --filter "tcp or udp" --save-pcap capture.pcap
-```
+The repository contains multiple independent Python backends that both use a package named `app`. Running all test files in a single pytest collection can cause Python to import the wrong `app` package. The helper below runs each suite in a separate process to avoid that collision.
 
-### 4. Live Packet Capture (Raw Socket Backend)
-```bash
-python main.py --backend socket --count 20 --timeout 10
-```
-
-### 5. Analyze an Existing PCAP File & Export Reports
-```bash
-python main.py --read capture.pcap --protocol HTTP --export-json report.json --export-csv report.csv
-```
-
-## Running Tests
+Install the relevant dependencies first, then run from the repository root:
 
 ```bash
-pytest -v
+python -m pip install pytest scapy
+python -m pip install -r netshield-ai/backend/requirements.txt
+python -m pip install -r vaultshare/backend/requirements.txt
+python run_tests.py
 ```
+
+You can also run an individual suite using the commands in its project README.
+
+## Security and usage notes
+
+- These projects are educational and portfolio projects. Review and harden them before any production deployment.
+- `secure_code_assessment/vulnerable_app.py` is intentionally insecure and exists only as a local assessment target. Do not expose it to a network or use it with real credentials or untrusted data.
+- NetShield AI starts in simulation mode. Its response workflow records simulated or approved actions; it does not automatically change the host firewall.
+- VaultShare requires a stable, protected master key for persistent encrypted files. Read its security notes before uploading any data. Its first registered account is assigned the administrator role, so keep the service private during initial setup.
+- Use packet capture only on systems and networks you own or are explicitly authorized to monitor.
+
+## Project documentation
+
+For setup instructions, feature details, testing, and known limitations, open the individual README linked in the project table above.
