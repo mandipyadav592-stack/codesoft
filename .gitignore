@@ -23,3 +23,10 @@ dist/
 logs/
 storage/encrypted/*
 !storage/encrypted/.gitkeep
+
+# Captures, logs and coverage
+*.pcap
+*.pcapng
+*.log
+.coverage
+htmlcov/

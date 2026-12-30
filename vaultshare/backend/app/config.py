@@ -6,7 +6,10 @@ import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+load_dotenv(BASE_DIR / ".env", override=False)
 
 
 def _load_or_ephemeral_master_key() -> bytes:
@@ -16,7 +19,6 @@ def _load_or_ephemeral_master_key() -> bytes:
         if len(decoded) != 32:
             raise ValueError("VAULTSHARE_MASTER_KEY must decode to 32 bytes (256 bits)")
         return decoded
-    # Ephemeral 256-bit key for local dev/testing when env var is not supplied
     return secrets.token_bytes(32)
 
 
@@ -44,11 +46,12 @@ class Settings:
     )
     cors_origins: list[str] = field(
         default_factory=lambda: [
-            o.strip()
-            for o in os.environ.get(
-                "VAULTSHARE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+            origin.strip()
+            for origin in os.environ.get(
+                "VAULTSHARE_CORS_ORIGINS",
+                "http://localhost:5174,http://127.0.0.1:5174",
             ).split(",")
-            if o.strip()
+            if origin.strip()
         ]
     )
 
